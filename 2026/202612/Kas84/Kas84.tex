@@ -1,0 +1,1271 @@
+%=====================================
+%   osmh.tex
+%   osmh
+%   toshi2019
+%=====================================
+
+% -----------------------
+% preamble
+% -----------------------
+% ここから本文 (\begin{document}) までの
+% ソースコードに変更を加えた場合は
+% 編集者まで連絡してください. 
+% Don't change preamble code yourself. 
+% If you add something
+% (usepackage, newtheorem, newcommand, renewcommand),
+% please tell it 
+% to the editor of institutional paper of RUMS.
+
+% ------------------------
+% documentclass
+% ------------------------
+\documentclass[uplatex,dvipdfmx,a4paper,leqno,11pt]{jsarticle}
+
+% ------------------------
+% usepackage
+% ------------------------
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{amscd}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage[psamsfonts]{amssymb}
+\usepackage{amsthm}
+\usepackage{ascmac}
+\usepackage{bm}
+\usepackage{color}
+\usepackage{enumerate}
+\usepackage{fancybox}
+\usepackage[stable]{footmisc}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{mathrsfs}
+\usepackage{mathtools}
+\usepackage{otf}
+\usepackage{pifont}
+\usepackage{proof}
+\usepackage{subfigure}
+\usepackage{tikz}
+\usepackage{verbatim}
+\usepackage[all]{xy}
+
+\usetikzlibrary{cd}
+\usetikzlibrary{arrows.meta}
+
+
+% ================================
+% パッケージを追加する場合のスペース 
+\usepackage[dvipdfmx]{hyperref}
+%\usepackage{xcolor}
+\definecolor{darkgreen}{rgb}{0,0.45,0} 
+\definecolor{darkred}{rgb}{0.75,0,0}
+\definecolor{darkblue}{rgb}{0,0,0.6} 
+\hypersetup{
+    colorlinks=true,
+    %citecolor=darkgreen,
+    %linkcolor=darkred,
+    %urlcolor=darkblue,
+    citecolor=black,
+    linkcolor=black,
+    urlcolor=black,
+}
+\usepackage{pxjahyper}
+
+%\usepackage[mathscr]{euscript} % mathscr のフォントを変更
+
+%\usepackage{mmasym}
+
+%=================================
+
+
+% --------------------------
+% theoremstyle
+% --------------------------
+\theoremstyle{definition}
+
+% --------------------------
+% newtheoem
+% --------------------------
+
+% 日本語で定理, 命題, 証明などを番号付きで用いるためのコマンドです. 
+% If you want to use theorem environment in Japanece, 
+% you can use these code. 
+% Attention!
+% All theorem enivironment numbers depend on 
+% only section numbers.
+\newtheorem{Axiom}{公理}%[section]
+\newtheorem{Definition}[Axiom]{定義}
+\newtheorem{Theorem}[Axiom]{定理}
+\newtheorem{Proposition}[Axiom]{命題}
+\newtheorem{Lemma}[Axiom]{補題}
+\newtheorem{Corollary}[Axiom]{系}
+\newtheorem{Example}[Axiom]{例}
+\newtheorem{Claim}[Axiom]{主張}
+\newtheorem{Property}[Axiom]{性質}
+\newtheorem{Attention}[Axiom]{注意}
+\newtheorem{Question}[Axiom]{問}
+\newtheorem{Problem}[Axiom]{問題}
+\newtheorem{Consideration}[Axiom]{考察}
+\newtheorem{Alert}[Axiom]{警告}
+\newtheorem{Fact}[Axiom]{事実}
+
+
+% 日本語で定理, 命題, 証明などを番号なしで用いるためのコマンドです. 
+% If you want to use theorem environment with no number in Japanese, You can use these code.
+\newtheorem*{Axiom*}{公理}
+\newtheorem*{Definition*}{定義}
+\newtheorem*{Theorem*}{定理}
+\newtheorem*{Proposition*}{命題}
+\newtheorem*{Lemma*}{補題}
+\newtheorem*{Example*}{例}
+\newtheorem*{Corollary*}{系}
+\newtheorem*{Claim*}{主張}
+\newtheorem*{Property*}{性質}
+\newtheorem*{Attention*}{注意}
+\newtheorem*{Question*}{問}
+\newtheorem*{Problem*}{問題}
+\newtheorem*{Consideration*}{考察}
+\newtheorem*{Alert*}{警告}
+\newtheorem{Fact*}{事実}
+
+
+% 英語で定理, 命題, 証明などを番号付きで用いるためのコマンドです. 
+%　If you want to use theorem environment in English, You can use these code.
+%all theorem enivironment number depend on only section number.
+\newtheorem{Axiom+}{Axiom}%[section]
+\newtheorem{Definition+}[Axiom+]{Definition}
+\newtheorem{Theorem+}[Axiom+]{Theorem}
+\newtheorem{Proposition+}[Axiom+]{Proposition}
+\newtheorem{Lemma+}[Axiom+]{Lemma}
+\newtheorem{Example+}[Axiom+]{Example}
+\newtheorem{Corollary+}[Axiom+]{Corollary}
+\newtheorem{Claim+}[Axiom+]{Claim}
+\newtheorem{Property+}[Axiom+]{Property}
+\newtheorem{Attention+}[Axiom+]{Attention}
+\newtheorem{Question+}[Axiom+]{Question}
+\newtheorem{Problem+}[Axiom+]{Problem}
+\newtheorem{Consideration+}[Axiom+]{Consideration}
+\newtheorem{Alert+}{Alert}
+\newtheorem{Fact+}[Axiom+]{Fact}
+\newtheorem{Remark+}[Axiom+]{Remark}
+
+% ----------------------------
+% commmand
+% ----------------------------
+% 執筆に便利なコマンド集です. 
+% コマンドを追加する場合は下のスペースへ. 
+
+% 集合の記号 (黒板文字)
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\KK}{\mathbb{K}}
+
+
+% 集合の記号 (太文字)
+\newcommand{\nn}{\mathbf{N}}
+\newcommand{\zz}{\mathbf{Z}}
+\newcommand{\qq}{\mathbf{Q}}
+\newcommand{\rr}{\mathbf{R}}
+\newcommand{\cc}{\mathbf{C}}
+\newcommand{\pp}{\mathbf{P}}
+\newcommand{\kk}{\mathbf{k}}
+
+% 特殊な写像の記号
+\newcommand{\ev}{\mathop{\mathrm{ev}}\nolimits} % 値写像
+\newcommand{\pr}{\mathop{\mathrm{pr}}\nolimits} % 射影
+
+% スクリプト体にするコマンド
+%   例えば　{\mcal C} のように用いる
+\newcommand{\mcal}{\mathcal}
+
+% 花文字にするコマンド 
+%   例えば　{\h C} のように用いる
+\newcommand{\h}{\mathscr}
+
+% ヒルベルト空間などの記号
+\newcommand{\F}{\mcal{F}}
+\newcommand{\X}{\mcal{X}}
+\newcommand{\Y}{\mcal{Y}}
+\newcommand{\Hil}{\mcal{H}}
+\newcommand{\RKHS}{\Hil_{k}}
+\newcommand{\Loss}{\mcal{L}_{D}}
+\newcommand{\MLsp}{(\X, \Y, D, \Hil, \Loss)}
+
+% 偏微分作用素の記号
+\newcommand{\p}{\partial}
+
+% 角カッコの記号 (内積は下にマクロがあります)
+\newcommand{\lan}{\langle}
+\newcommand{\ran}{\rangle}
+
+
+
+% 圏の記号など
+\newcommand{\Set}{{\bf Set}}
+\newcommand{\Vect}{{\bf Vect}}
+\newcommand{\FDVect}{{\bf FDVect}}
+%\newcommand{\Ring}{{\bf Ring}}
+\newcommand{\Ab}{{\bf Ab}}
+\newcommand{\Mod}{\mathop{\mathrm{Mod}}\nolimits}
+\newcommand{\Modf}{\mathop{\mathrm{Mod}^\mathrm{f}}\nolimits}
+\newcommand{\CGA}{{\bf CGA}}
+\newcommand{\GVect}{{\bf GVect}}
+\newcommand{\Lie}{{\bf Lie}}
+\newcommand{\dLie}{{\bf Liec}}
+
+
+
+% 射の集合など
+\newcommand{\Map}{\mathop{\mathrm{Map}}\nolimits} % 写像の集合
+\newcommand{\Hom}{\mathop{\mathrm{Hom}}\nolimits} % 射集合
+\newcommand{\End}{\mathop{\mathrm{End}}\nolimits} % 自己準同型の集合
+\newcommand{\Aut}{\mathop{\mathrm{Aut}}\nolimits} % 自己同型の集合
+\newcommand{\Mor}{\mathop{\mathrm{Mor}}\nolimits} % 射集合
+\newcommand{\Ker}{\mathop{\mathrm{Ker}}\nolimits} % 核
+\newcommand{\Img}{\mathop{\mathrm{Im}}\nolimits} % 像
+\newcommand{\Cok}{\mathop{\mathrm{Coker}}\nolimits} % 余核
+\newcommand{\Cim}{\mathop{\mathrm{Coim}}\nolimits} % 余像
+
+% その他便利なコマンド
+\newcommand{\dip}{\displaystyle} % 本文中で数式モード
+\newcommand{\e}{\varepsilon} % イプシロン
+\newcommand{\dl}{\delta} % デルタ
+\newcommand{\pphi}{\varphi} % ファイ
+\newcommand{\ti}{\tilde} % チルダ
+\newcommand{\pal}{\parallel} % 平行
+\newcommand{\op}{{\rm op}} % 双対を取る記号
+\newcommand{\lcm}{\mathop{\mathrm{lcm}}\nolimits} % 最小公倍数の記号
+\newcommand{\Probsp}{(\Omega, \F, \P)} 
+\newcommand{\argmax}{\mathop{\rm arg~max}\limits}
+\newcommand{\argmin}{\mathop{\rm arg~min}\limits}
+
+
+
+
+
+% ================================
+% コマンドを追加する場合のスペース 
+%\newcommand{\OO}{\mcal{O}}
+
+
+
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par
+  \pushQED{\qed}%
+  \normalfont \topsep6\p@\@plus6\p@\relax
+  \trivlist
+  \item[\hskip\labelsep
+%        \itshape
+         \bfseries
+%    #1\@addpunct{.}]\ignorespaces
+    {#1}]\ignorespaces
+}{%
+  \popQED\endtrivlist\@endpefalse
+}
+\makeatother
+
+\renewcommand{\proofname}{証明.}
+
+
+
+%\renewcommand\proofname{\bf 証明} % 証明
+\numberwithin{equation}{subsection}
+\newcommand{\cTop}{\textsf{Top}}
+%\newcommand{\cOpen}{\textsf{Open}}
+\newcommand{\Op}{\mathop{\textsf{Op}}\nolimits}
+\newcommand{\Ob}{\mathop{\textrm{Ob}}\nolimits}
+\newcommand{\id}{\mathop{\mathrm{id}}\nolimits}
+\newcommand{\pt}{\mathop{\mathrm{pt}}\nolimits}
+\newcommand{\res}{\mathop{\rho}\nolimits}
+\newcommand{\A}{\mcal{A}}
+\newcommand{\B}{\mcal{B}}
+\newcommand{\C}{\mcal{C}}
+\newcommand{\D}{\mcal{D}}
+\newcommand{\E}{\mcal{E}}
+\newcommand{\G}{\mcal{G}}
+%\newcommand{\H}{\mcal{H}}
+\newcommand{\I}{\mcal{I}}
+\newcommand{\J}{\mcal{J}}
+\newcommand{\OO}{\mcal{O}}
+\newcommand{\Ring}{\mathop{\textsf{Ring}}\nolimits}
+\newcommand{\cAb}{\mathop{\textsf{Ab}}\nolimits}
+%\newcommand{\Ker}{\mathop{\mathrm{Ker}}\nolimits}
+\newcommand{\im}{\mathop{\mathrm{Im}}\nolimits}
+\newcommand{\Coker}{\mathop{\mathrm{Coker}}\nolimits}
+\newcommand{\Coim}{\mathop{\mathrm{Coim}}\nolimits}
+\newcommand{\rank}{\mathop{\mathrm{rank}}\nolimits}
+\newcommand{\Ht}{\mathop{\mathrm{Ht}}\nolimits}
+\newcommand{\supp}{\mathop{\mathrm{supp}}\nolimits}
+\newcommand{\colim}{\mathop{\mathrm{colim}}}
+\newcommand{\Tor}{\mathop{\mathrm{Tor}}\nolimits}
+
+\newcommand{\cat}{\mathscr{C}}
+
+%筆記体
+\newcommand{\cA}{\mcal{A}}
+\newcommand{\cB}{\mcal{B}}
+\newcommand{\cC}{\mcal{C}}
+\newcommand{\cD}{\mcal{D}}
+\newcommand{\cE}{\mcal{E}}
+\newcommand{\cF}{\mcal{F}}
+\newcommand{\cG}{\mcal{G}}
+\newcommand{\cH}{\mcal{H}}
+\newcommand{\cI}{\mcal{I}}
+\newcommand{\cJ}{\mcal{J}}
+\newcommand{\cK}{\mcal{K}}
+\newcommand{\cL}{\mcal{L}}
+\newcommand{\cM}{\mcal{M}}
+\newcommand{\cN}{\mcal{N}}
+\newcommand{\cO}{\mcal{O}}
+\newcommand{\cP}{\mcal{P}}
+\newcommand{\cQ}{\mcal{Q}}
+\newcommand{\cR}{\mcal{R}}
+\newcommand{\cS}{\mcal{S}}
+\newcommand{\cT}{\mcal{T}}
+\newcommand{\cU}{\mcal{U}}
+\newcommand{\cV}{\mcal{V}}
+\newcommand{\cW}{\mcal{W}}
+\newcommand{\cX}{\mcal{X}}
+\newcommand{\cY}{\mcal{Y}}
+\newcommand{\cZ}{\mcal{Z}}
+
+
+\newcommand{\scA}{\mathscr{A}}
+\newcommand{\scB}{\mathscr{B}}
+\newcommand{\scC}{\mathscr{C}}
+\newcommand{\scD}{\mathscr{D}}
+\newcommand{\scE}{\mathscr{E}}
+\newcommand{\scF}{\mathscr{F}}
+\newcommand{\scN}{\mathscr{N}}
+\newcommand{\scO}{\mathscr{O}}
+\newcommand{\scV}{\mathscr{V}}
+\newcommand{\scU}{\mathscr{U}}
+
+
+\newcommand{\ibA}{\mathop{\text{\textit{\textbf{A}}}}}
+\newcommand{\ibB}{\mathop{\text{\textit{\textbf{B}}}}}
+\newcommand{\ibC}{\mathop{\text{\textit{\textbf{C}}}}}
+\newcommand{\ibD}{\mathop{\text{\textit{\textbf{D}}}}}
+\newcommand{\ibE}{\mathop{\text{\textit{\textbf{E}}}}}
+\newcommand{\ibF}{\mathop{\text{\textit{\textbf{F}}}}}
+\newcommand{\ibG}{\mathop{\text{\textit{\textbf{G}}}}}
+\newcommand{\ibH}{\mathop{\text{\textit{\textbf{H}}}}}
+\newcommand{\ibI}{\mathop{\text{\textit{\textbf{I}}}}}
+\newcommand{\ibJ}{\mathop{\text{\textit{\textbf{J}}}}}
+\newcommand{\ibK}{\mathop{\text{\textit{\textbf{K}}}}}
+\newcommand{\ibL}{\mathop{\text{\textit{\textbf{L}}}}}
+\newcommand{\ibM}{\mathop{\text{\textit{\textbf{M}}}}}
+\newcommand{\ibN}{\mathop{\text{\textit{\textbf{N}}}}}
+\newcommand{\ibO}{\mathop{\text{\textit{\textbf{O}}}}}
+\newcommand{\ibP}{\mathop{\text{\textit{\textbf{P}}}}}
+\newcommand{\ibQ}{\mathop{\text{\textit{\textbf{Q}}}}}
+\newcommand{\ibR}{\mathop{\text{\textit{\textbf{R}}}}}
+\newcommand{\ibS}{\mathop{\text{\textit{\textbf{S}}}}}
+\newcommand{\ibT}{\mathop{\text{\textit{\textbf{T}}}}}
+\newcommand{\ibU}{\mathop{\text{\textit{\textbf{U}}}}}
+\newcommand{\ibV}{\mathop{\text{\textit{\textbf{V}}}}}
+\newcommand{\ibW}{\mathop{\text{\textit{\textbf{W}}}}}
+\newcommand{\ibX}{\mathop{\text{\textit{\textbf{X}}}}}
+\newcommand{\ibY}{\mathop{\text{\textit{\textbf{Y}}}}}
+\newcommand{\ibZ}{\mathop{\text{\textit{\textbf{Z}}}}}
+
+\newcommand{\ibx}{\mathop{\text{\textit{\textbf{x}}}}}
+
+%\newcommand{\Comp}{\mathop{\mathrm{C}}\nolimits}
+%\newcommand{\Komp}{\mathop{\mathrm{K}}\nolimits}
+%\newcommand{\Domp}{\mathop{\mathsf{D}}\nolimits}%複体のホモトピー圏
+%\newcommand{\Comp}{\mathrm{C}}
+%\newcommand{\Komp}{\mathrm{K}}
+%\newcommand{\Domp}{\mathsf{D}}%複体のホモトピー圏
+
+\newcommand{\Comp}{\mathop{\mathrm{C}}\nolimits}
+\newcommand{\Komp}{\mathop{\mathsf{K}}\nolimits}
+\newcommand{\Domp}{\mathord{\mathsf{D}}}%\nolimits}
+\newcommand{\Kompl}{\mathop{\mathsf{K}^\mathrm{+}}\nolimits}
+\newcommand{\Kompu}{\mathop{\mathsf{K}^\mathrm{-}}\nolimits}
+\newcommand{\Kompb}{\mathop{\mathsf{K}^\mathrm{b}}\nolimits}
+\newcommand{\Dompl}{\mathop{\mathsf{D}^\mathrm{+}}\nolimits}
+\newcommand{\Dompu}{\mathop{\mathsf{D}^\mathrm{-}}\nolimits}
+\newcommand{\Dompb}{\mathop{\mathsf{D}^\mathrm{b}}\nolimits}
+\newcommand{\Dompbf}{\mathop{\mathsf{D}_\mathrm{f}^\mathrm{b}}\nolimits}
+\newcommand{\Domplb}{\mathop{\mathsf{D}^\mathrm{lb}}\nolimits}
+
+
+
+
+\newcommand{\CCat}{\Comp(\cat)}
+\newcommand{\KCat}{\Komp(\cat)}
+\newcommand{\DCat}{\Domp(\cat)}%圏Cの複体のホモトピー圏
+\newcommand{\HOM}{\mathop{\mathscr{H}\hspace{-2pt}om}\nolimits}%内部Hom
+\newcommand{\RHOM}{\mathop{\mathrm{R}\hspace{-1.5pt}\HOM}\nolimits}
+
+%\newcommand{\muS}{\mathop{\mathrm{SS}}\nolimits}
+\newcommand{\muS}[1][]{\mathop{\mathrm{SS}}\nolimits_{#1}}
+\newcommand{\RG}{\mathop{\mathrm{R}\hspace{-0pt}\Gamma}\nolimits}
+\newcommand{\RHom}{\mathop{\mathrm{R}\hspace{-1.5pt}\Hom}\nolimits}
+%\newcommand{\Rder}{\mathrm{R}}
+\newcommand{\Rder}[1][]{\mathop{\mathrm{R}^{#1}\hspace{-2pt}}\nolimits}
+
+\newcommand{\simar}{\mathrel{\overset{\sim}{\rightarrow}}}%同型右矢印
+\newcommand{\simarr}{\mathrel{\overset{\sim}{\longrightarrow}}}%同型右矢印
+\newcommand{\simra}{\mathrel{\overset{\sim}{\leftarrow}}}%同型左矢印
+\newcommand{\simrra}{\mathrel{\overset{\sim}{\longleftarrow}}}%同型左矢印
+
+\newcommand{\hocolim}{{\mathrm{hocolim}}}
+\newcommand{\indlim}[1][]{\mathop{\varinjlim}\limits_{#1}}
+\newcommand{\sindlim}[1][]{\smash{\mathop{\varinjlim}\limits_{#1}}\,}
+\newcommand{\Pro}{\mathrm{Pro}}
+\newcommand{\Ind}{\mathrm{Ind}}
+\newcommand{\prolim}[1][]{\mathop{\varprojlim}\limits_{#1}}
+\newcommand{\sprolim}[1][]{\smash{\mathop{\varprojlim}\limits_{#1}}\,}
+
+\newcommand{\Sh}{\mathrm{Sh}}
+\newcommand{\PSh}{\mathrm{PSh}}
+
+\newcommand{\rmD}{\mathrm{D}}
+
+\newcommand{\Lloc}[1][]{\mathord{\mathcal{L}^1_{\mathrm{loc},{#1}}}}
+\newcommand{\ori}{\mathord{\mathrm{or}}}
+\newcommand{\Db}{\mathord{\mathscr{D}b}}
+
+\newcommand{\codim}{\mathop{\mathrm{codim}}\nolimits}
+
+
+
+\newcommand{\gld}{\mathop{\mathrm{gld}}\nolimits}
+\newcommand{\wgld}{\mathop{\mathrm{wgld}}\nolimits}
+
+
+\newcommand{\tens}[1][]{\mathbin{\otimes_{\raise1.5ex\hbox to-.1em{}{#1}}}}
+\newcommand{\etens}{\mathbin{\boxtimes}}
+\newcommand{\ltens}[1][]{\mathbin{\overset{\mathrm{L}}\tens}_{#1}}
+\newcommand{\mtens}[1][]{\mathbin{\overset{\mathrm{\mu}}\tens}_{#1}}
+\newcommand{\lltens}[1][]{{\mathop{\tens}\limits^{\mathrm{L}}_{#1}}}
+\newcommand{\letens}{\overset{\mathrm{L}}{\etens}}
+\newcommand{\detens}{\underline{\etens}}
+\newcommand{\ldetens}{\overset{\mathrm{L}}{\underline{\etens}}}
+\newcommand{\dtens}[1][]{{\overset{\mathrm{L}}{\underline{\otimes}}}_{#1}}
+
+\newcommand{\blk}{\mathord{\ \cdot\ }}
+\newcommand{\mres}[2][]{{\left.{#1}\right\rvert}_{#2}}
+
+
+%\newcommand{\hocolim}{{\mathrm{hocolim}}}
+%\newcommand{\indlim}[1][]{\mathop{\varinjlim}\limits_{#1}}
+%\newcommand{\sindlim}[1][]{\smash{\mathop{\varinjlim}\limits_{#1}}\,}
+%\newcommand{\Pro}{\mathrm{Pro}}
+%\newcommand{\Ind}{\mathrm{Ind}}
+%\newcommand{\prolim}[1][]{\mathop{\varprojlim}\limits_{#1}}
+%\newcommand{\sprolim}[1][]{\smash{\mathop{\varprojlim}\limits_{#1}}\,}
+\newcommand{\proolim}[1][]{\mathop{\text{\rm``{$\varprojlim$}''}}\limits_{#1}}
+\newcommand{\sproolim}[1][]{\smash{\mathop{\rm``{\varprojlim}''}\limits_{#1}}}
+\newcommand{\inddlim}[1][]{\mathop{\text{\rm``{$\varinjlim$}''}}\limits_{#1}}
+\newcommand{\sinddlim}[1][]{\smash{\mathop{\text{\rm``{$\varinjlim$}''}}\limits_{#1}}\,}
+\newcommand{\ooplus}{\mathop{\text{\rm``{$\oplus$}''}}\limits}
+\newcommand{\bbigsqcup}{\mathop{``\bigsqcup''}\limits}
+\newcommand{\bsqcup}{\mathop{``\sqcup''}\limits}
+\newcommand{\dsum}[1][]{\mathbin{\oplus_{#1}}}
+
+\newcommand{\Fct}{\mathop{\mathsf{Fct}}\nolimits}
+
+\newcommand{\pb}[1][]{\mathbin{\mathop{\times}\limits_{#1}}}
+\newcommand{\dpb}[1][]{\mathbin{\mathop{\times}\limits_{#1}}}
+\newcommand{\tpb}[1][]{\mathbin{\mathop{\times}\nolimits_{#1}}}
+
+
+
+
+
+%================================================
+% 自前の定理環境
+%   https://mathlandscape.com/latex-amsthm/
+% を参考にした
+\newtheoremstyle{mystyle}%   % スタイル名
+    {5pt}%                   % 上部スペース
+    {5pt}%                   % 下部スペース
+    {}%              % 本文フォント
+    {}%                  % 1行目のインデント量
+    {\bfseries}%                      % 見出しフォント
+    {.}%                     % 見出し後の句読点
+    {12pt}%                     % 見出し後のスペース
+    {\thmname{#1}\thmnumber{ #2}\thmnote{{\hspace{2pt}\normalfont (#3)}}}% % 見出しの書式
+
+\theoremstyle{mystyle}
+\newtheorem{AXM}{公理}[section]
+\newtheorem{DFN}[AXM]{定義}
+\newtheorem*{DFN*}{定義}
+\newtheorem{THM}[AXM]{定理}
+\newtheorem*{THM*}{定理}
+\newtheorem{PRP}[AXM]{命題}
+\newtheorem{LMM}[AXM]{補題}
+\newtheorem{CRL}[AXM]{系}
+\newtheorem{EG}[AXM]{例}
+\newtheorem*{EG*}{例}
+\newtheorem{RMK}[AXM]{注意}
+\newtheorem{CNV}[AXM]{約束}
+\newtheorem{CMT}[AXM]{コメント}
+\newtheorem*{CMT*}{コメント}
+\newtheorem{NTN}[AXM]{記号}
+\newtheorem{PRB}[AXM]{問題}
+\newtheorem{OBS}[AXM]{観察}
+\newtheorem{CNJ}[AXM]{予想}
+
+% 定理環境ここまで
+%====================================================
+
+%\usepackage{framed}
+\definecolor{lightgray}{rgb}{0.75,0.75,0.75}
+%\renewenvironment{leftbar}{%
+%  \def\FrameCommand{\textcolor{lightgray}{\vrule width 4pt} \hspace{10pt}}% 
+%  \MakeFramed {\advance\hsize-\width \FrameRestore}}%
+%{\endMakeFramed}
+%\newenvironment{redleftbar}{%
+%  \def\FrameCommand{\textcolor{lightgray}{\vrule width 1pt} \hspace{10pt}}% 
+%  \MakeFramed {\advance\hsize-\width \FrameRestore}}%
+% {\endMakeFramed}
+
+
+% tcolorbox パッケージの読み込み（高度な装飾とページ跨ぎのライブラリを追加）
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+\definecolor{lightgray}{rgb}{0.75,0.75,0.75}
+
+% DFN環境を直接tcolorboxで装飾する（leftbarの再現）
+\tcolorboxenvironment{DFN}{
+  blanker,                              % 背景色やデフォルトの枠線を透明にする
+  breakable,                            % ページ跨ぎを許可する（framedの代わり）
+  left=14pt,                            % 左側の余白（線の太さ4pt + 隙間10pt）
+  borderline west={4pt}{0pt}{lightgray},% 左側(west)に太さ4ptのlightgrayの線を引く
+  before skip=10pt,                     % 環境の上の余白
+  after skip=10pt                       % 環境の下の余白
+}
+
+% DFN環境を直接tcolorboxで装飾する（leftbarの再現）
+\tcolorboxenvironment{DFN*}{
+  blanker,                              % 背景色やデフォルトの枠線を透明にする
+  breakable,                            % ページ跨ぎを許可する（framedの代わり）
+  left=14pt,                            % 左側の余白（線の太さ4pt + 隙間10pt）
+  borderline west={4pt}{0pt}{lightgray},% 左側(west)に太さ4ptのlightgrayの線を引く
+  before skip=10pt,                     % 環境の上の余白
+  after skip=10pt                       % 環境の下の余白
+}
+
+% DFN環境を直接tcolorboxで装飾する（leftbarの再現）
+\tcolorboxenvironment{PRP}{
+  enhanced,                             % 高度な装飾を有効化（skinsライブラリが必要）
+  breakable,                            % 箱のページまたぎを許す
+  boxrule=0pt,                          % デフォルトの枠線をすべて消す（emptyの代わり）
+  frame hidden,                         % デフォルトの枠を非表示にする
+  sharp corners,                        % 角を直角にする（デフォルトの丸みを消す）
+  colback=black!5,                      % 背景色を塗る（\fillの代わり）
+  borderline west={2pt}{0pt}{black},    % 左側に2ptの黒線を引く（\drawの代わり）
+  left=12pt,                            % 左側の余白（線の太さ2pt + 隙間10pt）
+  before skip=10pt,                     % 環境の上の余白
+  after skip=10pt                       % 環境の下の余白
+}
+% DFN環境を直接tcolorboxで装飾する（leftbarの再現）
+\tcolorboxenvironment{THM}{
+  enhanced,                             % 高度な装飾を有効化（skinsライブラリが必要）
+  breakable,                            % 箱のページまたぎを許す
+  boxrule=0pt,                          % デフォルトの枠線をすべて消す（emptyの代わり）
+  frame hidden,                         % デフォルトの枠を非表示にする
+  sharp corners,                        % 角を直角にする（デフォルトの丸みを消す）
+  colback=black!5,                      % 背景色を塗る（\fillの代わり）
+  borderline west={2pt}{0pt}{black},    % 左側に2ptの黒線を引く（\drawの代わり）
+  left=12pt,                            % 左側の余白（線の太さ2pt + 隙間10pt）
+  before skip=10pt,                     % 環境の上の余白
+  after skip=10pt                       % 環境の下の余白
+}
+
+% 参考：例(EG)環境に redleftbar（細い線）を適用する場合
+\tcolorboxenvironment{EG}{
+  blanker,
+  breakable,
+  left=11pt,                            % 左側の余白（線の太さ1pt + 隙間10pt）
+  borderline west={1pt}{0pt}{lightgray},% 左側に太さ1ptの線を引く
+  before skip=10pt,
+  after skip=10pt
+}
+
+
+\renewcommand{\Re}{\mathop{\mathrm{Re}}\nolimits}
+
+
+% =================================
+
+
+
+
+
+% ---------------------------
+% new definition macro
+% ---------------------------
+% 便利なマクロ集です
+
+% 内積のマクロ
+%   例えば \inner<\pphi | \psi> のように用いる
+\def\inner<#1>{\langle #1 \rangle}
+
+% ================================
+% マクロを追加する場合のスペース 
+
+%=================================
+
+
+
+% 位相空間
+\newcommand{\Int}[1][]{\mathop{\mathrm{Int}}\nolimits_{#1}}
+\newcommand{\INT}[1]{{#1}^{\circ}}
+\newcommand{\Cl}[1][]{\mathop{\mathrm{Cl}}\nolimits_{#1}}
+\newcommand{\CL}[1]{\overline{#1}}
+\newcommand{\Bd}[1][]{\mathop{\mathrm{Bd}}\nolimits_{#1}}
+\newcommand{\bd}{\mathord{\partial}}
+\newcommand{\Fr}[1][]{\mathop{\mathrm{Fr}}\nolimits_{#1}}
+
+
+\newcommand{\mtan}[1][]{T\hspace{-1.75pt}{#1}}
+\newcommand{\mtp}[1][]{{}^{t\!}{#1}} % transpose of the morphism
+%\newcommand{\mpb}[1][]{{}^{t\!}{#1}'} % pull-back of the morphism
+\newcommand{\mpb}[1][]{{#1}_{\pi}} % pull-back of the morphism
+\newcommand{\mdiff}[1][]{{#1}_{d}} % pull-back of the morphism
+\newcommand{\mptan}[1][]{{#1}_{\tau}} % pull-back of the morphism
+
+
+%\newcommand{\pb}[1][]{\mathbin{\mathop{\times}\limits_{#1}}}
+
+\newcommand{\cotb}[1][]{T^{\ast}{#1}}
+\newcommand{\conm}[2][]{T_{#1}^{\hspace{0.7pt}\ast}{#2}}
+\newcommand{\norb}[2][]{T_{#1}{#2}}
+
+\newcommand{\cotz}[1][]{T^{\ast}_{#1}{#1}}
+
+\newcommand{\cotn}[1][]{\dot{T}^{\ast}{#1}}
+\newcommand{\conmn}[2][]{\dot{T}_{#1}^{\hspace{0.7pt}\ast}{#2}}
+
+
+\newcommand{\muhom}{\mu hom}
+\newcommand{\muHom}[1][]{\mathrm{Hom}^\mu_{\raise1.5ex\hbox to.1em{}#1}}
+
+\newcommand{\mucat}[2][]{\mathsf{D}^{\mathrm{b}}_{#1}(#2)}
+%\newcommand{\mucat}[2][]{\mathsf{D}^{\mathrm{b}}_{#1}(#2)}
+
+\newcommand{\conv}[1][]{\mathbin{\mathop{\circ}\limits_{#1}}}
+
+
+\newcommand{\lopen}{\mathopen{]}}
+\newcommand{\lclosed}{\mathopen{[}}
+\newcommand{\ropen}{\mathclose{[}}
+\newcommand{\rclosed}{\mathopen{]}}
+
+% 4種類の区間をすべて定義
+\DeclarePairedDelimiter{\openintvl}{]}{[}     % ]a, b[
+\DeclarePairedDelimiter{\closedintvl}{[}{]}       % [a, b]
+\DeclarePairedDelimiter{\lopenrclosedintvl}{]}{]}    % ]a, b] (左半開)
+\DeclarePairedDelimiter{\lcosedropenintvl}{[}{[}    % [a, b[ (右半開)
+
+
+\newcommand{\sm}{\raisebox{2.33pt}{~\rule{6.4pt}{1.3pt}~}}
+\newcommand{\smi}{\smallsetminus}
+
+\newcommand{\smid}{\mathrel{;}}
+
+\newcommand{\hfun}[1][]{\mathcal{B}_{#1}}
+\newcommand{\mfun}[1][]{\mathcal{C}_{#1}}
+\newcommand{\mildhfun}[1][]{\widehat{\mathcal{B}}_{#1}}
+\newcommand{\mildmfun}[1][]{\widehat{\mathcal{C}}_{#1}}
+
+\newcommand{\Cinfc}[1][]{\mathord{C}^{\infty}_{0}(#1)}
+
+
+\newcommand{\micro}[1]{\mu_{#1}\hspace{0pt}}
+
+\newcommand{\rrp}{\rr^{+}}
+\newcommand{\Dbconic}{\mathop{\mathsf{D}^\mathrm{b}_{\rrp}}\nolimits}
+\newcommand{\iu}{\sqrt{-1}}
+
+\DeclareMathOperator{\WFa}{\mathrm{WF}_\mathrm{A}} % 解析的波面集合
+\DeclareMathOperator{\WF}{\mathrm{WF}} % 波面集合
+\DeclareMathOperator{\SingSpec}{\mathrm{S}\text{.}\mathrm{S}\text{.}} % 特異性スペクトル
+\DeclareMathOperator{\SingSupp}{\mathrm{singsupp}} % 特異台
+\newcommand{\Char}{\mathop{\mathrm{Char}}\nolimits}
+
+
+\DeclareMathOperator{\dist}{\mathrm{d}} % 距離関数
+%\newcommand{\THOM}[2][]{T\text{-}\!\HOM(#2,\Db_{#1})} % Thom
+\newcommand{\THOM}{T\text{-}\!\HOM} % Thom
+\newcommand{\Thom}[1][]{TH_{#1}} % Thom
+
+\DeclareMathOperator{\RCONST}{\rr\text{-}\mathrm{Const}} % 実構成可能層の圏
+
+
+% ----------------------------
+% documenet 
+% ----------------------------
+% 以下, 本文の執筆スペースです. 
+% Your main code must be written between 
+% begin document and end document.
+% ---------------------------
+
+\title{緩増加Homについて}
+\author{Toshihiro Oshiba}
+\date{\today}
+\begin{document}
+\maketitle
+
+\section*{はじめに}
+\setcounter{section}{2}
+
+\section{緩増加分布}
+\setcounter{subsection}{-1}
+\subsection{概要}
+この節では，\(\rr\)構成可能層から（シュヴァルツの意味での）分布の層への
+緩増加準同形の性質を調べる．
+\begin{DFN*}[{\cite[Definition~2.1.1]{ALPDO}}]
+    \(U\)をユークリッド空間\(\rr^{n}\)の開部分集合とする．
+    \(U\)上の線形汎関数\(u\colon C^{\infty}_{0}(U)\to \cc\)が
+    \emph{（シュヴァルツ）分布} ((Schwartz) distribution) であるとは，
+    \(U\)内の任意のコンパクト集合\(K\)に対して，
+    実数\(C\geqq0\)と自然数\(m\geqq0\)で，
+    すべての\(\varphi\in\Cinfc[K]\)に対し
+    \[
+        \left|u(\varphi)\right|\leqq
+        C\sum_{\left|\alpha\right|\leqq m}^{}\sup\left|\partial^{\alpha}\varphi\right|
+    \]をみたすものが存在することをいう．
+\end{DFN*}
+
+\cite{Kas84}では\(u(\varphi)\)のことを\(\int{u(x)\varphi(x)}dx\)とかいている．
+
+\subsection{緩増加分布}
+
+設定は次のとおり．
+\begin{itemize}
+  \item \(M\)：パラコンパクトな実解析多様体
+  \item \(\Db_{M}\)：\(M\)上の分布の層
+\end{itemize}
+
+\begin{DFN}
+  \(U\)を\(M\)の開集合とし，\(u\)を\(U\)上で定義された分布とする．
+  \(p\)を\(M\)の点とする．
+  \(u\)が\(p\)で\emph{緩増加} (tempered) であるとは，
+  \(p\)の開近傍\(W\)と\(W\)上の分布\(v\)で\(
+    \mres[v]{W\cap U}=\mres[u]{W\cap U}
+  \)であるものが存在することをいう．
+  \(u\)が任意の点で緩増加であるとき，\(u\)は緩増加であるという．
+\end{DFN}
+
+緩増加分布は次のように特徴づけられる．
+
+\begin{LMM}\label{lmm:tempered}
+  \(U\)を\(M\)の開集合，
+  \(u\)を\(U\)上の分布とする．このとき次の条件は同値である．
+  \begin{enumerate}[(i)]
+    \item\label{item:tempered} \(u\)は緩増加である．
+    \item\label{item:tempered-bd} \(u\)は\(U\)の境界\(\bd{U}=\CL{U}\smi U\)の任意の点\(p\)で緩増加である．
+    \item\label{item:tempered-ext} \(M\)上の分布\(w\)で\(u=\mres[w]{U}\)であるものが存在する．
+  \end{enumerate}
+\end{LMM}
+
+\begin{proof}
+  \underline{\eqref{item:tempered}\(\Rightarrow\)\eqref{item:tempered-bd}}：
+  \(p\in\bd{U}\)とする．仮定より\(u\)は\(p\)で緩増加である．
+
+  \underline{\eqref{item:tempered-bd}\(\Rightarrow\)\eqref{item:tempered}}：
+  \(p\in M\)とする．
+  \(p\in U\)のとき，
+  \(u\)は\(p\)の開近傍\(U\)上の分布で\(
+    \mres[u]{U\cap U}=\mres[u]{U\cap U}
+  \)をみたす．
+  \(p\in\bd{U}\)のとき，仮定より\(u\)は\(p\)で緩増加である．
+  \(p\in M\smi \CL{U}\)のとき，\(W=M\smi\CL{U}\)とする．\(W\)上の分布\(v=0\)は
+  \[
+    \mres[u]{U\cap W}=\mres[u]{\varnothing}=0=\mres[v]{W\cap U}
+  \]
+  をみたす．
+
+  \underline{\eqref{item:tempered}\(\Rightarrow\)\eqref{item:tempered-ext}}：
+  \(M\)の各点\(p\)に対し，\(p\)の開近傍\(W_{p}\)と\(W_{p}\)上の分布\(v_{p}\)で
+  \(\mres[u]{W_{p}\cap U}=\mres[v_{p}]{W_{p}\cap U}\)であるものが存在する．
+  \((W_p)_{p\in M}\)は\(M\)の開被覆である．\(M\)はパラコンパクトであるから，
+  \((W_{p})\)に属する1の分割\((\chi_{p})\)が存在する．
+  この\((\chi_{p})\)と任意の点\(p\in M\)に対し，
+  \(\mres[\chi_{p}]{W_{p}}v_{p}\)は\(W_{p}\)上の分布で，
+  台は\(\supp{\chi_{p}}\subset W_{p}\)に含まれる．
+  したがって，\(M\)上への零延長\(\widetilde{\chi_{p}v_{p}}\)が定まる．
+  \(w\coloneqq\sum_{p\in M}\widetilde{\chi_{p}v_{p}}\)とおく．
+  \(w\)は\(M\)上の分布である．さらに，\(p\in M\)に対して，
+  各点\(q\in W_{p}\cap U\)で\(\widetilde{\chi_{p}v_{p}}(q)=\left(\mres[\chi_{p}]{U}\right)u(q)\)
+  が成り立つ．
+  また，\(U\smi \supp{\chi_{p}}\)上で\(
+    \mres[\left(\widetilde{\chi_{p}v_{p}}\right)]{U\smi \supp{\chi_{p}}}
+    =\left(\mres[\chi_{p}]{U\smi \supp{\chi_{p}}}\right)u=0
+  \)である．
+  よって\(\mres[\left(\widetilde{\chi_{p}v_{p}}\right)]{U}=\left(\mres[\chi_{p}]{U}\right)u\)が成り立つ．
+  したがって
+  \begin{align*}
+    \mres[w]{U}
+    &=\mres[\left(\sum_{p\in M}\widetilde{\chi_{p}v_{p}}\right)]{U}\\
+    &=\sum_{p\in M}\mres[\left(\widetilde{\chi_{p}v_{p}}\right)]{U}\\
+    &=\sum_{p\in M}\left(\mres[\chi_{p}]{U}\right)u\\
+    &=\left(\sum_{p\in M}\mres[\chi_{p}]{U}\right)u\\
+    &=u
+  \end{align*}
+  である．
+
+  \underline{\eqref{item:tempered-ext}\(\Rightarrow\)\eqref{item:tempered}}：
+  \(p\in M\)とする．\(M\)は\(p\)の近傍で\(w\)は\(\mres[u]{U}=\mres[w]{U}\)をみたす\(M\)上の分布である．
+\end{proof}
+
+ユークリッド空間\(\rr^n\)における分布を調べる．
+\(\rr^n\)の部分集合\(A\)と，\(\rr^n\)の点\(x\)に対し，\(x\)と\(A\)の距離を
+\begin{equation}
+  \dist(x,A)\coloneqq \inf\left\{\left|y-x\right|\smid y\in A\right\}
+\end{equation}
+で定める．
+
+\begin{CMT*}
+  \cite{Sai26}の上限・下限の定義に従うと，\(\dist(x,\varnothing)=\infty\)である．
+\end{CMT*}
+
+\begin{LMM}\label{lmm:tempered-euc}
+  \(U\)を\(\rr^n\)の相対コンパクト開集合とする．\(u(x)\)を\(U\)で定義された分布とする．
+  次の条件は同値である．
+  \begin{enumerate}[(i)]
+    \item\label{item:tempered-euc} 
+    \(u\)は（\(\rr^n\)の任意の点で）緩増加である．
+    \item\label{item:tempered-estimate} 
+    実数\(C>0\)と整数\(m>0\)で，
+    任意の\(\varphi\in\Cinfc[U]\)に対し\begin{equation}
+      \left|\int u(x)\varphi(x)dx\right|
+      \leqq 
+      C\sum_{\left|\alpha\right|\leqq m}
+      \sup\left|\partial^{\alpha}\varphi\right|
+    \end{equation}
+    であるものが存在する．
+    \item\label{item:tempered-dist} 
+    実数\(C>0\)と整数\(m,r>0\)で，
+    任意の\(\varphi\in\Cinfc[U]\)に対し\begin{equation}
+      \left|\int u(x)\varphi(x)dx\right|
+      \leqq 
+      C\sum_{\left|\alpha\right|\leqq m}
+      \sup\left(
+        \dist(x,\bd{U})^{-r}
+        \left|\partial^{\alpha}\varphi\right|
+      \right)
+    \end{equation}
+    であるものが存在する．
+  \end{enumerate}
+\end{LMM}
+
+\begin{proof}
+  \underline{\eqref{item:tempered-euc}\(\Rightarrow\)\eqref{item:tempered-estimate}}：
+  補題\ref{lmm:tempered} \eqref{item:tempered}\(\Rightarrow\)\eqref{item:tempered-ext}から\(\rr^n\)上の分布\(w\)で\(u=\mres[w]{U}\)であるものが存在する．
+  \(\overline{U}\)はコンパクトなので，
+  この\(w\)に対し，実数\(C>0\)と整数\(m>0\)で，任意の\(\varphi\in\Cinfc[\overline{U}]\)に対し
+  \[
+    \left|\int w(x)\varphi(x)dx\right|
+    \leqq 
+    C\sum_{\left|\alpha\right|\leqq m}
+    \sup\left|\partial^{\alpha}\varphi\right|
+  \]
+  となるものが存在する．
+  \(\varphi\in\Cinfc[U]\)とすると，
+  \(\supp{\varphi}\subset U\subset \CL{U}\)である．
+  したがって，\(\varphi\)の零延長\(\widetilde{\varphi}\)は
+  \(\Cinfc[\CL{U}]\)に属する．したがって，
+  上の\(C\)と\(m\)に対し，
+  \begin{align*}
+    \left|\int u(x)\varphi(x)dx\right|
+    &= 
+    \left|\int (\mres[w]{U})(x)\varphi(x)dx\right|\\
+    &= 
+    \left|\int w(x)\widetilde{\varphi}(x)dx\right|\\
+    &\leqq 
+    C\sum_{\left|\alpha\right|\leqq m}
+    \sup\left|\partial^{\alpha}\widetilde{\varphi}\right|\\
+    &= 
+    C\sum_{\left|\alpha\right|\leqq m}
+    \sup\left|\partial^{\alpha}\varphi\right|
+  \end{align*}
+
+  \underline{\eqref{item:tempered-estimate}\(\Rightarrow\)\eqref{item:tempered-dist}}：
+  \(U\ne\varnothing\)としてよい．
+  \(\CL{U}\)はコンパクトなので\(\dist(x,\bd{U})\geqq0\)の最大値\(A=\max_{x\in\CL{U}}\)が存在する．
+  この\(A\)と任意の\(x\in U\)に対し\(1\leqq A\dist(x,\bd{U})^{-1}\)が成り立つ．
+  したがって，任意の\(r\geqq 1\)に対し
+  \begin{align*}
+    \left|\partial^{\alpha}\varphi(x)\right|
+    &=\dist(x,\bd{U})^{r}\dist(x,\bd{U})^{-r}\left|\partial^{\alpha}\varphi(x)\right|\\
+    &\leqq A^{r}\dist(x,\bd{U})^{-r}\left|\partial^{\alpha}\varphi(x)\right|
+  \end{align*}
+  である．両辺の上限を取ることで
+  \[
+    \left|\partial^{\alpha}\varphi(x)\right|
+    \leqq A^{r}\dist(x,\bd{U})^{-r}\left|\partial^{\alpha}\varphi(x)\right|
+  \]
+  が成り立つ．
+  したがって，任意の\(\varphi\)に対し
+  \begin{align*}
+    \left|\int u(x)\varphi(x)dx\right|
+      &\leqq 
+      C\sum_{\left|\alpha\right|\leqq m}
+      \sup\left|\partial^{\alpha}\varphi\right|\\
+      &\leqq 
+      C\sum_{\left|\alpha\right|\leqq m}
+      \sup\leqq A^{r}\dist(x,\bd{U})^{-r}\left|\partial^{\alpha}\varphi\right|\\
+      &=
+      C'\sum_{\left|\alpha\right|\leqq m}
+      \sup\leqq \dist(x,\bd{U})^{-r}\left|\partial^{\alpha}\varphi\right|\\
+  \end{align*}
+  が成り立つ．
+
+  \underline{\eqref{item:tempered-estimate}\(\Rightarrow\)\eqref{item:tempered-euc}}：
+  \(p(\varphi)=C\sum_{\left|\alpha\right|\leqq m}
+      \sup\left|\partial^{\alpha}\varphi\right|
+  \)とおくと，\(p\)は\(\Cinfc[U]\)上のセミノルムである．
+  また，
+  任意の\(\varphi\in\Cinfc[U]\)に対し
+  \(\left|u(\varphi)\right|\leqq p(\varphi)\)が成り立つ．
+  したがって，この\(p\)に対しハーンバナッハの拡張定理を適用すると，
+  \(\rr^n\)上の分布\(w\)で
+  \(\mres[w]{U}=u\)となるものが存在する．
+
+  \underline{\eqref{item:tempered-dist}\(\Rightarrow\)\eqref{item:tempered-estimate}}：
+  \(\varphi\in \Cinfc[U]\)とし，\(x\in U\)とする．
+  このとき\(y\in U\)で次の3つの条件をみたすものが存在する．
+  \begin{itemize}
+    \item \(y\notin \supp{\varphi}\)，
+    \item \(\left|x-y\right|<\dist(x,\bd{U})\)，
+    \item \(x+t(y-x)\in U\)（\(0\leqq t\leqq 1\)）．
+  \end{itemize}
+  実際，\(x\in U\smi\supp{\varphi}\)のとき，\(y=x\)が条件をみたす．
+  \(x\in \supp{\varphi}\)のとき，\(d=\dist(x,\bd{U})\)とおくと，
+  \(U_{d}(x)\subset U\)である．また\(\left|x-z\right|=d\)となる\(z\in\bd{U}\)が存在する．
+  この\(z\)に対し線分\(l\colon [0,1]\to \rr^n\)を\(l(t)=x+t(z-x)\)で定める．
+  \([0,1]\)の部分集合\(I\)を
+  \[
+    I\coloneqq \left\{t\in[0,1]\smid l(t)\in \supp{\varphi}\right\}
+  \]
+  で定める．\(x\in\supp{\varphi}\)より\(0\in I\ne\varnothing\)である．また\(l\)が連続で\(\supp{\varphi}\)が\(U\)の閉集合であることから，\(I\)は\([0,1]\)の閉集合である．さらに\(z\in \bd{U}\)から\(1\notin I\)である．
+  したがって\(\sup I=\max I<1\)が存在する．これを\(t_0\)とおく．
+  \(l(t_0)\in \supp{\varphi}\subset U\)である．
+  この\(l(t_0)\)に対して，\(y\coloneqq \frac{1}{2}(z+l(t_0))\)とすればよい．
+
+  他方で\(\nu\geqq1\)に対し
+  \[
+    \varphi(x)=\frac{(-1)^{\nu}}{(\nu-1)!}\int_{0}^{1}t^{\nu-1}\left(\frac{d}{dt}\right)^{\nu}\varphi(x+t(y-x))dt
+  \]が成り立つ．
+  任意の\(\alpha\)に対し
+  \begin{align*}
+    \left|(y-x)^{\alpha}\right|
+    &=\prod_{j=1}^{n}\left|y_{j}-x_{j}\right|^{\alpha_{j}}\\
+    &\leqq\prod_{j=1}^{n}\left|y-x\right|^{\alpha_{j}}\\
+    &=\left|y-x\right|^{\nu}
+  \end{align*}
+  であり，
+  \[
+    \left|\partial^{\alpha}\varphi(x+t(y-x))\right|\leqq
+    \sup_{z\in U}\left|\partial^{\alpha}\varphi(z)\right|
+  \]
+  であるから
+  \begin{align*}
+    \left|\varphi(x)\right|
+    &=\left|\frac{(-1)^{\nu}}{(\nu-1)!}\int_{0}^{1}t^{\nu-1}\left(\frac{d}{dt}\right)^{\nu}\varphi(x+t(y-x))dt\right|\\
+    &\leqq\frac{1}{(\nu-1)!}
+    \int_{0}^{1}
+    t^{\nu-1}
+    \sum_{\left|\alpha\right|\leqq \nu}^{}
+    \left|y-x\right|^{\nu}
+    \sup_{z\in U}
+    \left|\partial^{\alpha}\varphi(z)\right|dt\\
+    &=\frac{1}{(\nu-1)!}
+    \left|y-x\right|^{\nu}
+    \sum_{\left|\alpha\right|\leqq \nu}^{}
+    \sup_{z\in U}
+    \left|\partial^{\alpha}\varphi(z)\right|\\
+    &=C_{\nu}
+    \dist(x,\bd{U})^{\nu}
+    \sum_{\left|\alpha\right|\leqq \nu}^{}
+    \sup
+    \left|\partial^{\alpha}\varphi\right|.
+  \end{align*}
+  \(\varphi\)を\(\partial^{\alpha}\varphi\)に
+  とりかえたものについても同様に
+  \[
+    \left|\partial^{\alpha}\varphi(x)\right|
+    \leqq 
+    C'_{\nu}
+    \dist(x,\bd{U})^{\nu}
+    \sum_{\left|\beta\right|\leqq \nu}^{}
+    \sup
+    \left|\partial^{\beta}\varphi\right|
+  \]すなわち
+  \[
+    \dist(x,\bd{U})^{-\nu}\left|\partial^{\alpha}\varphi(x)\right|
+    \leqq 
+    C'_{\nu}
+    \sum_{\left|\beta\right|\leqq \nu}^{}
+    \sup
+    \left|\partial^{\beta}\varphi\right|
+  \]
+  が成り立つ．
+  以上から
+  \begin{align*}
+    \left|\int u(x)\varphi(x)dx\right|
+    &\leqq 
+    C\sum_{\left|\alpha\right|\leqq m}
+    \sup\left(
+      \dist(x,\bd{U})^{-r}
+      \left|\partial^{\alpha}\varphi\right|
+    \right)\\
+    &\leqq
+    C\sum_{\left|\alpha\right|\leqq m}
+    \sup C_{r}
+    \sum_{\left|\beta\right|\leqq r+\left|\alpha\right|}^{}
+    \sup
+    \left|\partial^{\beta}\varphi\right|\\
+    &=
+    C
+    \sum_{\left|\beta\right|\leqq r+m}^{}
+    \sup
+    \left|\partial^{\beta}\varphi\right|
+  \end{align*}
+  となる．
+\end{proof}
+
+\subsection{緩増加分布の局所化}
+
+ウォヤシェーヴィッチは次の定理を示した．
+
+\begin{THM}
+  \(M=\rr^n\)とし\(U_{1}\)，\(U_{2}\)を\(M\)の相対コンパクトな開集合とする．
+  \(\bd{(U_{1}\cup U_{2})}\)の開近傍\(W\)と実数\(C>0\)と整数\(m>0\)で任意の\(x\in W\)に対し
+  \begin{equation}
+    \dist(x,\bd{U_{1}})+
+    \dist(x,\bd{U_{2}})
+    \geqq
+    C(\dist(x,\bd{(U_{1}\cup U_{2})}))^{m}
+  \end{equation}
+  をみたすものが存在するとする．
+  このとき，\(U_{1}\cup U_{2}\)で定義された分布\(u\)が緩増加となるためには
+  \(\mres[u]{U_{1}}\)と\(\mres[u]{U_{2}}\)が緩増加となることが必要十分である．
+\end{THM}
+
+他方，廣中は次の定理を示した．
+
+\begin{THM}
+  \(A\)と\(B\)を\(\rr^n\)の劣解析的閉部分集合とする．
+  このとき，任意のコンパクト集合\(K\)に対し，整数\(m\)と実数\(C\)で，
+  任意の\(x\in K\)に対し
+  \begin{equation}
+    \dist(x,A)+
+    \dist(x,B)
+    \geqq
+    C(\dist(x,\bd{(A\cap B)}))^{m}
+  \end{equation}
+  をみたすものが存在する．
+\end{THM}
+
+したがって，以上の2つの定理から次がしたがう．
+
+\begin{THM}
+  \(U\)を実解析多様体\(M\)の劣解析的部分集合とし\((U_{j})_{j\in J}\)を劣解析的開部分集合\(U_j\)による\(U\)の有限開被覆とする．
+  このとき，\(U\)上の分布\(u\)が緩増加となるためには，任意\(j\in J\)に対し\(\mres[u]{U_{j}}\)が緩増加となることが必要十分である．
+\end{THM}
+
+\subsection{射に対する性質}
+
+ウォヤシェーヴィッチは次も示した．
+
+\begin{LMM}[ウォヤシェーヴィッチの不等式]
+  \(f(x)\)を\(\rr^n\)の開集合\(U\)で定義された実解析関数とし，
+  \(Z\)で\(f^{-1}(0)\)を表す．
+  このとき，\(U\)の任意のコンパクト集合に対し，実数\(C>0\)と整数\(m>0\)で任意の\(x\in K\)に対し
+  \begin{equation}
+    \left|f(x)\right|\geqq
+    C(\dist(x,Z))^{m}
+  \end{equation}
+  をみたすものが存在する．
+\end{LMM}
+
+この補題と補題\ref{lmm:tempered-euc}か次の補題がすぐにしたがう．
+
+\begin{LMM}
+  \(u\)を実解析多様体\(M\)の開集合\(U\)で定義された分布とし，
+  \(g(x)\)を\(M\)で定義された実解析関数で\(U\)のどの点でも\(0\)にならないものとする．
+  このとき，\(u\)が緩増加であるためには\(gu\)が緩増加であることが必要十分である．
+  さらに\(g\)が\(U\)で正の値をとると仮定する．
+  このとき，任意の\(\lambda\in\cc\)に対し，
+  \(g^{\lambda}u\)が緩増加であるためには\(u\)が緩増加であることが必要十分である．
+\end{LMM}
+
+\begin{PRP}
+  \(f\colon M\to N\)を実解析多様体の間の実解析写像とする．
+  \(U\)を\(M\)の開部分集合で\(f\)が\(U\)から\(N\)への
+  しずめこみをひきおこすものとする．
+  このとき，\(N\)で定義された任意の分布\(u\)に対し，
+  \(\mres[(f^{\ast}u)]{U}\)は緩増加分布である．
+\end{PRP}
+
+\begin{PRP}
+  \(f\colon M\to N\)を固有な実解析写像とする．
+  \(U\)を\(N\)の開部分集合で\(f^{-1}(U)\to U\)が同形となるものとする．
+  このとき，\(U\)で定義された分布\(u\)が緩増加となるのは，
+  \(\mres[(f^{\ast}u)]{f^{-1}(U)}\)が緩増加となるときである．
+\end{PRP}
+
+\begin{RMK}
+  シュヴァルツの本での定義
+\end{RMK}
+\begin{RMK}
+  先行研究
+\end{RMK}
+
+\subsection{緩増加準同形}
+
+\(M\)をパラコンパクトな実解析多様体とする．
+
+\begin{DFN}
+  \(M\)上の実構成可能層\(F\)に対し，
+  \(\HOM_{\cc}(F,\Db_{M})\)の部分層
+  \(\THOM(F,\Db_{M})\)を次のように定める．
+  \(M\)の開集合\(U\)に対して，
+  \[
+    \Gamma(U;\THOM(F,\Db_{M}))\coloneqq
+    \left\{
+      \varphi\in\Gamma(U;\HOM_{C}(F,\Db_M))
+      \smid
+      \text{\(\varphi\)は次の条件\eqref{eq:thom}をみたす}
+    \right\}
+  \]
+  \(U\)の任意の相対コンパクト劣解析的開集合\(V\)と
+  \(s\in F(V)\)に対し，
+  \begin{equation}\label{eq:thom}
+    \text{
+      \(\varphi(s)\)は緩増加分布である．
+    }
+  \end{equation}
+\end{DFN}
+
+同様に，有限階局所自由\(\cA_{M}\)加群\(\cV\)に対し
+\(\THOM(F,\Db_{M}\tens[{\cA_{M}}]\cV)\)が定義でき，次が成り立つ．
+\[
+  \THOM(F,\Db_{M}\tens[{\cA_{M}}]\cV)
+  =
+  \THOM(F,\Db_{M})\tens[{\cA_{M}}]\cV.
+\]
+\(\THOM(F,\Db_{M})\)は\(\cD_{M}\)加群になる．
+以後，簡単のため\(\THOM(F,\Db_{M})\)を\(\Thom(F)\)とかく．
+多様体\(M\)を強調したい場合には\(\Thom[M](F)\)とかく．
+
+\(\Thom[M](F)\)は\(C^\infty\)関数環上の加群なので，次が成り立つ．
+
+\begin{PRP}
+  任意の実構成可能層\(F\)に対し，\(\Thom[](F)\)は柔軟層である．
+\end{PRP}
+
+\begin{LMM}
+  \(U\)を\(M\)の劣解析的開部分集合とし\(u\)を\(U\)で定義された緩増加分布とする．
+  このとき層の射\(\varphi\colon\cc_{U}\to\Db_{M}\)を
+  \(1_{U}\mapsto u\)で定めると，\(\varphi\)は\(\Gamma(M;\Thom[](\cc_{U}))\)に属する．
+  ここで，\(1_{U}\)は定数関数1に対応する\(\Gamma(U;\cc_{U})\)の元を表す．
+\end{LMM}
+
+この補題から次の系がしたがう．
+
+\begin{CRL}
+  \(M\)の任意の劣解析的開部分集合\(U\)と
+  開部分集合\(\varOmega\)に対し，次が成り立つ．
+  \[
+    \Gamma(\varOmega;\Thom[](\cc_U))
+    =
+    \left\{
+      u\in\Gamma(U\cap \varOmega;\Db_{M})\smid
+      \text{\(u\)は\(\varOmega\)の各点で緩増加}
+    \right\}.
+  \]
+\end{CRL}
+
+\begin{CRL}
+  \(M\)の任意の劣解析的閉部分集合\(Z\)に対し次が成り立つ．
+  \[
+    \Thom[](\cc_Z)
+    =
+    \Gamma_{Z}(\Db_{M}).
+  \]
+\end{CRL}
+
+\(\Mod(\cD_{M})\)で\(\cD_{M}\)加群の圏を表すとき，
+\(\Thom[](\ast)\)は\(\RCONST\)から\(\Mod(\cD_{M})\)への反返関手である．
+この関手は次の驚くべき性質を持つ．
+
+\begin{THM}
+  \(\Thom[](\ast)\)は\(\RCONST\)から\(\Mod(\cD_{M})\)への完全関手である．
+\end{THM}
+
+\begin{proof}
+  この定理は次の2つの補題からしたがう．
+  \begin{LMM}
+  \end{LMM}
+  \begin{LMM}
+  \end{LMM}
+  補題を示すために次の補題を準備する．
+  \begin{LMM}
+  \end{LMM}
+\end{proof}
+
+\begin{PRP}
+  \(Z\)を\(M\)の劣解析的閉部分集合とし，
+  \(F\)を\(M\)上の実構成可能層とする．
+  このとき次が成り立つ．
+  \[\Gamma_{Z}(\Thom[](F))=\Thom[](F_{Z}).\]
+\end{PRP}
+
+\begin{PRP}
+  \(f\)を\(M\)上の実解析関数とし\(F\)
+  \(F\)を\(M\)上の実構成可能層とする．
+  \(U= M- f^{-1}(0)\)とおく．このとき
+  \[
+    \Thom[](F)_{f}=\Thom[](F_{U})
+  \]は同形である．
+  ここで，\(\ast_{f}\)は\(f\)による局所化である．
+\end{PRP}
+
+\subsection{緩増加準同形の導来関手}
+
+
+%===============================================
+% 参考文献スペース
+%===============================================
+\begin{thebibliography}{20} 
+  \bibitem[ALPDO]{ALPDO} Lars H\"ormander,
+    \textit{The analysis of linear partial differential operators I}, 
+    Grundlehren der Mathematischen Wissenschaften, 256, Springer, 1983.
+  %\bibitem[J95]{J95} 神保道夫, 
+  %{複素関数入門}, 岩波講座 現代数学への入門 4, 岩波書店, 1995; 新装版, 2024. 
+  %\bibitem[Kan96]{Kan96} 金子晃, 新版 超函数入門, 東京大学出版会, 1996. 
+  \bibitem[Kas84]{Kas84} Masaki Kashiwara, 
+    \textit{The Riemann--Hilbert Problem for Holonomic Systems}, 
+    Publ. RIMS, Kyoto Univ., 20 (1984), 319--365.
+  %\bibitem[KKK80]{KKK80} 柏原正樹, 河合隆裕, 木村達雄, 
+  %代数解析学の基礎, 紀伊國屋数学叢書 18, 紀伊國屋書店, 1980.
+  \bibitem[KS90]{KS90} Masaki Kashiwara, Pierre Schapira, 
+    \textit{Sheaves on Manifolds}, 
+    Grundlehren der Mathematischen Wissenschaften, 292, Springer, 1990.
+  \bibitem[KS96]{KS96} Masaki Kashiwara, Pierre Schapira, 
+    \textit{Moderate and Formal Cohomology associated with Constructible Sheaves}, 1996.
+
+    %\bibitem[Ok97]{Ok97} 岡本清郷, 
+  %{フーリエ解析の展望}, すうがくぶっくす 17, 朝倉書店, 1997.
+  %\bibitem[Os85]{Os85} 大島利雄, 
+  %半単純対称空間上の調和解析, 数学 37 (1985), pp.97--112. 
+  \bibitem[Sai26]{Sai26} 斎藤毅, 集合と位相, 第2版, 大学数学の入門8, 東京大学出版会, 2026. 
+\end{thebibliography}
+%===============================================
+
+
+\end{document}
